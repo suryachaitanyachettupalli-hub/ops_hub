@@ -1,4 +1,4 @@
-package com.opshub.opshub;
+package com.opshub;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
