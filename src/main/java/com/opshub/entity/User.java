@@ -8,6 +8,19 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name="users")
 public class User {
+    //no-argument constructor - for retrieving objects
+    protected User(){
+
+    }
+    // parameterized constructor - for creating users
+    public User(String firstName,String lastName,String email,String password,Role role,String department){
+        this.firstName=firstName;
+        this.lastName=lastName;
+        this.email=email;
+        this.password=password;
+        this.role=role;
+        this.department=department;
+    }
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     //@Column(nullable = false,unique = true)
@@ -30,5 +43,57 @@ public class User {
     @Column(nullable=false)
     private LocalDateTime updatedAt;
     @Column(nullable=false)
-    private boolean active;
+    private boolean active=false;
+
+    //Setter's
+    public void setFirstName(String firstName){
+        this.firstName = firstName;
+    }
+    public void setLastName(String lastName){
+        this.lastName=lastName;
+    }
+    public void setEmail(String email){
+        this.email = email;
+    }
+    public void setPassword(String password){
+        this.password = password;
+    }
+    public void setRole(Role role){
+        this.role = role;
+    }
+    public void setDepartment(String department){
+        this.department = department;
+    }
+//    public void setCreatedAt(){
+//        this.createdAt=LocalDateTime.now();
+//    }
+
+    //Getter's
+    public Long getId(){
+        return this.id;
+    }
+    public String getFirstName(){
+        return this.firstName;
+    }
+    public String getLastName(){
+        return this.lastName;
+    }
+    public String getEmail(){
+        return this.email;
+    }
+    public Role getRole(){
+        return this.role;
+    }
+    public String getDepartment(){
+        return this.department;
+    }
+    public LocalDateTime getCreatedAt(){
+        return this.createdAt;
+    }
+    public LocalDateTime getUpdatedAt(){
+        return this.updatedAt;
+    }
+    public boolean isActive(){
+        return this.active;
+    }
 }
