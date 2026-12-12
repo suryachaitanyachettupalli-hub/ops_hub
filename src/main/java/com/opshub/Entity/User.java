@@ -1,4 +1,4 @@
-package com.opshub.entity;
+package com.opshub.Entity;
 
 import com.opshub.enums.Role;
 import jakarta.persistence.*;
