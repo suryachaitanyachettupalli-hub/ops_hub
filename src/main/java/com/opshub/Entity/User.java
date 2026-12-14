@@ -36,7 +36,7 @@ public class User {
     @Column(nullable=false)
     @Enumerated(EnumType.STRING)
     private Role role;
-    @Column(nullable=false)
+    @Column(nullable=false,length=100)
     private String department;
     @Column(nullable=false,updatable=false)
     private LocalDateTime createdAt;
