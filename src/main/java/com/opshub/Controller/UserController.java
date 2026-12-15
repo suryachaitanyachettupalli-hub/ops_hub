@@ -13,4 +13,8 @@ public class UserController {
     public User registerUser(@RequestBody User user){
         return userService.registerUser(user);
     }
+    @GetMapping("/{email}")
+    public User retrieveUser(@PathVariable String email){
+        return userService.getUserByEmail(email);
+    }
 }
