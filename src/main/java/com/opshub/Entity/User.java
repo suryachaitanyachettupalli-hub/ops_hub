@@ -42,7 +42,7 @@ public class User {
     private LocalDateTime createdAt;
     @Column(nullable=false)
     private LocalDateTime updatedAt;
-    @Column(nullable=false)
+    @Column(nullable=false) 
     private boolean active=false;
 
     //Setter's
