@@ -13,12 +13,12 @@ public class User {
 
     }
     // parameterized constructor - for creating users
-    public User(String firstName,String lastName,String email,String password,Role role,String department){
+    public User(String firstName,String lastName,String email,String password,String department){
         this.firstName=firstName;
         this.lastName=lastName;
         this.email=email;
         this.password=password;
-        this.role=role;
+        //this.role=role;
         this.department=department;
     }
     @Id
@@ -35,7 +35,7 @@ public class User {
     private String password;
     @Column(nullable=false)
     @Enumerated(EnumType.STRING)
-    private Role role;
+    private Role role=Role.EMPLOYEE;
     @Column(nullable=false,length=100)
     private String department;
     @Column(nullable=false,updatable=false)
@@ -58,15 +58,16 @@ public class User {
     public void setPassword(String password){
         this.password = password;
     }
-    public void setRole(Role role){
-        this.role = role;
+    public void setRole(){
+        this.role = Role.EMPLOYEE;
     }
     public void setDepartment(String department){
         this.department = department;
     }
-//    public void setCreatedAt(){
-//        this.createdAt=LocalDateTime.now();
-//    }
+    @PrePersist
+    public void setCreatedAt(){this.createdAt=LocalDateTime.now();this.updatedAt=LocalDateTime.now();}
+    @PreUpdate
+    public void setUpdatedAt(){this.updatedAt=LocalDateTime.now();}
 
     //Getter's
     public Long getId(){

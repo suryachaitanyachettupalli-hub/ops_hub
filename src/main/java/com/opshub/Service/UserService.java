@@ -13,6 +13,7 @@ public class UserService {
         if(userRepository.existsByEmail(user.getEmail())){
             throw new RuntimeException("Email already registered");
         }
+        user.setRole();
         return userRepository.save(user);
     }
     public User getUserByEmail(String email){
