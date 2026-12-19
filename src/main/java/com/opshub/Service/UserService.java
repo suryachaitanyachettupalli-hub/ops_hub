@@ -1,4 +1,5 @@
 package com.opshub.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.*;
 import com.opshub.Repository.UserRepository;
 import com.opshub.Entity.User;
@@ -6,14 +7,18 @@ import java.util.*;
 @Service
 public class UserService {
     private final UserRepository userRepository;
-    public UserService(UserRepository userRepository){
+    public UserService(UserRepository userRepository,PasswordEncoder passwordEncoder){
         this.userRepository=userRepository;
+        this.passwordEncoder=passwordEncoder;
     }
+    private final PasswordEncoder passwordEncoder;
     public User registerUser(User user){
         if(userRepository.existsByEmail(user.getEmail())){
             throw new RuntimeException("Email already registered");
         }
         user.setRole();
+        String encodedPassword = passwordEncoder.encode(user.getPassword());
+        user.setPassword(encodedPassword);
         return userRepository.save(user);
     }
     public User getUserByEmail(String email){

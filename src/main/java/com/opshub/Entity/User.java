@@ -66,6 +66,7 @@ public class User {
     }
     @PrePersist
     public void setCreatedAt(){this.createdAt=LocalDateTime.now();this.updatedAt=LocalDateTime.now();}
+
     @PreUpdate
     public void setUpdatedAt(){this.updatedAt=LocalDateTime.now();}
 
@@ -84,6 +85,9 @@ public class User {
     }
     public Role getRole(){
         return this.role;
+    }
+    public String getPassword(){
+        return this.password;
     }
     public String getDepartment(){
         return this.department;
