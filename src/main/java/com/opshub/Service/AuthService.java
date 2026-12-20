@@ -1,4 +1,4 @@
-package com.opshub.Service;
+/*package com.opshub.Service;
 
 import com.opshub.DTO.LoginRequest;
 import org.springframework.security.core.Authentication;
@@ -16,10 +16,10 @@ public class AuthService {
         Authentication authenticationToken = new UsernamePasswordAuthenticationToken(loginRequest.getEmail(),loginRequest.getPassword());
         return authenticationManager.authenticate(authenticationToken);
     }
-}
+}*/
 
 
-/*package com.opshub.Service;
+package com.opshub.Service;
 
 import com.opshub.DTO.LoginRequest;
 import com.opshub.DTO.LoginResponse;
@@ -54,5 +54,5 @@ public class AuthService {
                 3600L
         );
     }
-}*/
+}
 
